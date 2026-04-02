@@ -8,11 +8,7 @@ namespace Lib.Batching.Streams
 
         public ArrayTokenStream(int[] tokens)
         {
-            if (tokens == null)
-            {
-                throw new ArgumentNullException(nameof(tokens));
-            }
-            _tokens = tokens;
+            _tokens = tokens ?? throw new ArgumentNullException(nameof(tokens));
         }
 
         public int Length => _tokens.Length;

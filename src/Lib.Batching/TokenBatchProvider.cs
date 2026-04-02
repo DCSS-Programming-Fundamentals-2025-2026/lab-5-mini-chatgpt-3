@@ -1,5 +1,4 @@
-﻿using System;
-using Lib.Batching.Sampling;
+﻿using Lib.Batching.Sampling;
 
 namespace Lib.Batching
 {
@@ -9,12 +8,7 @@ namespace Lib.Batching
 
         public TokenBatchProvider(ITokenStream stream)
         {
-            if (stream == null)
-            {
-                throw new ArgumentNullException(nameof(stream));
-            }
-
-            _stream = stream;
+            _stream = stream ?? throw new ArgumentNullException(nameof(stream));
         }
 
         public Batch GetBatch(int batchSize, int blockSize, Random? rng)
@@ -25,11 +19,12 @@ namespace Lib.Batching
 
             if (totalTokens <= 1)
             {
-                throw new InvalidOperationException("Потік токенів занадто короткий для формування батчу.");
+                throw new InvalidOperationException("Потік токенів занадто короткий.");
             }
 
             int[][] contexts = new int[batchSize][];
             int[] targets = new int[batchSize];
+
             int actualBlockSize = Math.Min(blockSize, totalTokens - 1);
 
             for (int i = 0; i < batchSize; i++)

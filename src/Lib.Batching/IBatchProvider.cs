@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Lib.Batching
+﻿namespace Lib.Batching
 {
     public interface IBatchProvider
     {
